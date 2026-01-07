@@ -1,0 +1,22 @@
+we create folder for pages and folder for components
+
+to route pages when i click  on search bar i put / ("default") this route me to home page 
+and when i put /about it route to about 
+
+first npm i react-router-dom 
+
+then in app.jsx
+ <BrowserRouter>
+<Routes>
+<Route path="/About" elemnt={<Aboutpage/} ><Route>
+<Routes>
+<BrowserRouter/>
+
+if i use in nav or header <a href="/ >home page
+this didn't match react fast in reaload
+so we use <link to="/"
+but put it in BrowserRouter
+
+
+////////////////////////////////
+State this in react edit in ui 

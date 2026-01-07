@@ -1,0 +1,23 @@
+### TCP Queues Maintained for Listening
+
+TCP maintains multiple queues to manage incoming connection requests and established connections. Here is the explanation:
+
+1. **Listen Queue (Incomplete Connection Queue)**
+
+   * Also known as the **SYN queue**.
+   * Stores **half-open connections**, i.e., connections that have sent a SYN request but not yet completed the three-way handshake.
+   * Once the server receives a SYN from a client, an entry is added to this queue.
+   * If the queue is full, new SYN requests may be dropped or result in a SYN flood.
+
+2. **Accept Queue (Completed Connection Queue)**
+
+   * Also called the **established queue**.
+   * Stores **fully established connections**, i.e., connections that have completed the three-way handshake.
+   * Connections in this queue are ready to be accepted by the application through the `accept()` system call.
+
+**Summary of Queue Flow:**
+
+* Client sends SYN → server adds entry to Listen Queue.
+* Server responds with SYN-ACK → waits for ACK.
+* Client sends ACK → server moves the connection from Listen Queue to Accept Queue.
+* Application calls `accept()` → retrieves connection from Accept Queue.
